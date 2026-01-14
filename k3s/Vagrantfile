@@ -1,0 +1,22 @@
+#script_name = ENV['SCRIPT_NAME'] || "k3s.sh"
+
+Vagrant.configure("2") do |config|
+    # Define k3s VM
+    config.vm.define "k3s" do |k3s|
+      # VM configuration
+      k3s.vm.box = "sundataconsulting/ubuntu"
+      k3s.vm.network "private_network", type: "static", ip: "192.168.56.20"
+      k3s.vm.hostname = "k3s"
+
+      # VirtualBox provider settings
+      k3s.vm.provider "virtualbox" do |vb|
+        vb.name = "k3s"
+        vb.memory = 4096
+        vb.cpus = 2
+      end
+
+      # Provisioning script
+    #   k3s.vm.provision "shell", path: script_name, env: { 'ENABLE_ZSH' => ENV['ENABLE_ZSH'] }
+        k3s.vm.provision "shell", path: "../scripts/install_k3s.sh"
+    end
+end

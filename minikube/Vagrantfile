@@ -1,0 +1,22 @@
+#script_name = ENV['SCRIPT_NAME'] || "minikube.sh"
+
+Vagrant.configure("2") do |config|
+    # Define minikube VM
+    config.vm.define "minikube" do |minikube|
+      # VM configuration
+      minikube.vm.box = "sundataconsulting/ubuntu"
+      minikube.vm.network "private_network", type: "static", ip: "192.168.56.30"
+      minikube.vm.hostname = "minikube"
+
+      # VirtualBox provider settings
+      minikube.vm.provider "virtualbox" do |vb|
+        vb.name = "minikube"
+        vb.memory = 4096
+        vb.cpus = 2
+      end
+
+      # Provisioning script
+    #   minikube.vm.provision "shell", path: script_name, env: { 'ENABLE_ZSH' => ENV['ENABLE_ZSH'] }
+        minikube.vm.provision "shell", path: "../scripts/install_minikube.sh", env: { 'ENABLE_ZSH' => ENV['ENABLE_ZSH'] }
+    end
+end
